@@ -20,6 +20,15 @@ export default function Navbar() {
   }, [open]);
 
   useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
@@ -52,7 +61,7 @@ export default function Navbar() {
         {/* Logo */}
         <NavLink
           to="/"
-          className="flex items-center gap-2 z-50 relative shrink-0"
+          className="home-logo flex items-center gap-2 z-50 relative shrink-0"
           onClick={() => setOpen(false)}
         >
           <img loading="lazy"
@@ -63,7 +72,7 @@ export default function Navbar() {
         </NavLink>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-2 lg:gap-6 bg-white/70 backdrop-blur-md px-6 py-2.5 rounded-full border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)]">
+        <div className="desktop-navigation hidden md:flex items-center gap-2 lg:gap-6 bg-white/70 backdrop-blur-md px-6 py-2.5 rounded-full border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)]">
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
@@ -110,9 +119,12 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden relative z-50 pb-4 text-gray-800 focus:outline-none"
+          className={`mobile-menu-toggle md:hidden relative z-50 focus:outline-none ${open ? "is-open" : ""} ${scrolled && !open ? "is-scrolled" : ""}`}
           onClick={() => setOpen(!open)}
           aria-label="Toggle Menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          type="button"
         >
           <div className="flex flex-col gap-1.5 w-6">
             <motion.span
@@ -141,43 +153,46 @@ export default function Navbar() {
           animate={{ opacity: 1, clipPath: "circle(150% at 100% 0)" }}
           exit={{ opacity: 0, clipPath: "circle(0% at 100% 0)" }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 bg-[#fdfaf6] flex flex-col items-center justify-center gap-10 z-40 shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
+          id="mobile-navigation"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Main navigation"
+          className="mobile-menu fixed inset-0 z-40"
         >
-          {navLinks.map((link, index) => (
-            <motion.div
-              key={link.name}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.08 }}
-            >
-              <NavLink
-                to={link.path}
-                className={({ isActive }) =>
-                  `text-3xl font-black tracking-wide transition-all duration-300 ${
-                    isActive
-                      ? "text-orange-500"
-                      : "text-gray-800 hover:text-orange-400"
-                  }`
-                }
-                onClick={() => setOpen(false)}
-              >
-                {link.name}
-              </NavLink>
-            </motion.div>
-          ))}
-
-          <motion.a
-            href="https://chat.whatsapp.com/C5xbPYMDNbJ5IvP0zQgjOW"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 px-10 py-4 rounded-full bg-orange-500 text-white font-bold text-lg shadow-lg hover:scale-105 transition-transform"
-            onClick={() => setOpen(false)}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-          >
-            Join the Movement
-          </motion.a>
+          <div className="mobile-menu-inner">
+            <div className="mobile-menu-top">
+              <span className="mobile-menu-brand">TEENS <b>PRAY</b></span>
+              <button type="button" className="mobile-menu-close" onClick={() => setOpen(false)} aria-label="Close menu">
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <div className="mobile-menu-links">
+              {navLinks.map((link, index) => (
+                <motion.div
+                  key={link.name}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.055, duration: 0.32 }}
+                >
+                  <NavLink
+                    to={link.path}
+                    className={({ isActive }) => `mobile-menu-link ${isActive ? "active" : ""}`}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="mobile-menu-number">0{index + 1}</span>
+                    <span>{link.name}</span>
+                    <span className="mobile-menu-arrow" aria-hidden="true">↗</span>
+                  </NavLink>
+                </motion.div>
+              ))}
+            </div>
+            <div className="mobile-menu-bottom">
+              <p>Prayer. Purpose. Impact.</p>
+              <a href="https://chat.whatsapp.com/C5xbPYMDNbJ5IvP0zQgjOW" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                Join the movement <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

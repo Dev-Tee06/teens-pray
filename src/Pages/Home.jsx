@@ -5,8 +5,10 @@ import {
   FaQuestionCircle,
   FaChevronDown,
   FaFire,
+  FaBookOpen,
+  FaUsers,
+  FaCompass,
 } from "react-icons/fa";
-import heroImage from "../assets/final_hero_image.jpg";
 import { useState } from "react";
 import SEO from "../Components/SEO";
 
@@ -51,8 +53,15 @@ export default function Home() {
     },
   ];
 
+  const featureDescriptions = [
+    "Build a steady prayer life and meet God through heartfelt worship.",
+    "Grow in scripture with clear, practical teaching for everyday life.",
+    "Find community with young people who encourage your faith journey.",
+    "Discover who you are in Christ and live with courage and direction.",
+  ];
+
   return (
-    <div className="overflow-hidden font-sans bg-[#fdfaf6] text-gray-900">
+    <div className="home-page overflow-hidden font-sans bg-[#fdfaf6] text-gray-900">
       <SEO
         title="TeenSpray | Empowering Teenagers Through Faith and Growth"
         description="TeenSpray empowers teenagers spiritually, socially, and academically through faith-based initiatives."
@@ -69,9 +78,9 @@ export default function Home() {
       />
       
       {/* ================= HERO SECTION ================= */}
-      <section className="relative pt-32 pb-20 min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <section className="home-hero relative pt-32 pb-20 min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Subtle Ambient Background */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-orange-50/40 via-[#fdfaf6] to-peach-50/40 pointer-events-none" />
+        <div className="home-hero-shade absolute inset-0 z-0 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10 w-full">
           {/* Left: Text & CTAs */}
@@ -79,7 +88,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center lg:text-left space-y-8"
+            className="home-hero-copy text-center lg:text-left space-y-8"
           >
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-gray-900">
               Raising a Generation <br className="hidden lg:block" />
@@ -109,52 +118,39 @@ export default function Home() {
               </a>
 
               {/* Secondary CTA */}
-              <button className="px-8 py-4 rounded-full border border-gray-200 bg-white text-gray-800 font-bold hover:bg-gray-50 hover:border-gray-300 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+              <Link to="/about" className="px-8 py-4 rounded-full border border-white/80 bg-white/10 text-white font-bold hover:bg-white/20 shadow-sm transition-all hover:-translate-y-1 backdrop-blur-sm">
                 Learn More
-              </button>
+              </Link>
             </div>
           </motion.div>
 
-          {/* Right: Hero Image */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="relative lg:h-[600px] flex justify-center items-center"
-          >
-            {/* Atmospheric glows removed to allow natural blending */}
-
-            <motion.div 
-              animate={{ y: [0, -15, 0] }} 
-              transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-              className="relative w-full flex justify-center items-center"
-            >
-              <img
-                loading="lazy"
-                src={heroImage}
-                alt="Praying Teen"
-                className="relative z-10 w-full h-auto max-h-[700px] object-contain mix-blend-multiply"
-              />
-            </motion.div>
-          </motion.div>
         </div>
       </section>
 
+      <div className="redesign-bands" aria-hidden="true">
+        <div className="redesign-band redesign-band-dark"><div className="redesign-track">
+          {Array.from({ length: 2 }, (_, i) => <span key={i}>PRAY <b>✦</b> WORSHIP <b>✦</b> HEAL <b>✦</b> IMPACT <b>✦</b> IGNITE <b>✦</b> AWAKEN <b>✦</b></span>)}
+        </div></div>
+        <div className="redesign-band redesign-band-orange"><div className="redesign-track">
+          {Array.from({ length: 2 }, (_, i) => <span key={i}>A GENERATION ON FIRE <b>✦</b> PRAYER WITH PURPOSE <b>✦</b> FAITH IN ACTION <b>✦</b></span>)}
+        </div></div>
+      </div>
+
       {/* ================= WHAT IS TEENS-PRAY ================= */}
-      <section className="py-24 relative bg-white">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+      <section className="home-about py-24 relative bg-white">
+        <div className="home-about-layout max-w-7xl mx-auto px-6 flex flex-col gap-14">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="space-y-6"
+            className="home-about-intro space-y-6"
           >
             <div className="inline-block px-4 py-1.5 rounded-full bg-orange-50 text-orange-600 text-sm font-bold tracking-wide uppercase">
-              About Us
+              01 / About Teens-Pray
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
-              What is <span className="text-orange-500">Teens-Pray?</span>
+              Grounded in <span className="text-orange-500">Faith.</span>
             </h2>
             <div className="prose prose-lg text-gray-600 font-medium">
               <p>
@@ -174,6 +170,9 @@ export default function Home() {
                 withstand societal pressures and impact nations of the earth.
               </p>
             </div>
+            <Link to="/about" className="home-about-link">
+              Discover our story <span aria-hidden="true">↗</span>
+            </Link>
           </motion.div>
 
           <motion.div
@@ -181,7 +180,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="grid sm:grid-cols-2 gap-4"
+            className="home-about-features grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
           >
             {[
               { text: "Prayer & Worship Sessions", icon: "🔥" },
@@ -192,14 +191,16 @@ export default function Home() {
               <motion.div
                 key={i}
                 whileHover={{ y: -5 }}
-                className="bg-white border border-gray-100 rounded-3xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col items-start gap-4"
+                className={`home-feature-card home-feature-card-${i + 1} bg-white border border-gray-100 rounded-3xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all flex flex-col items-start gap-4`}
               >
+                <span className="home-feature-number">0{i + 1}</span>
                 <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-2xl">
-                  {item.icon}
+                  {[<FaFire key="fire" />, <FaBookOpen key="book" />, <FaUsers key="users" />, <FaCompass key="compass" />][i]}
                 </div>
                 <span className="text-gray-900 text-lg font-bold">
                   {item.text}
                 </span>
+                <p className="home-feature-description">{featureDescriptions[i]}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -207,7 +208,7 @@ export default function Home() {
       </section>
 
       {/* ================= MISSION & VISION ================= */}
-      <section className="py-28 relative bg-[#fdfaf6] overflow-hidden">
+      <section className="home-mission py-28 relative bg-[#fdfaf6] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <motion.h2
@@ -267,7 +268,7 @@ export default function Home() {
       </section>
 
       {/* ================= TESTIMONIES ================= */}
-      <section className="py-28 bg-white">
+      <section className="home-testimonials py-28 bg-white">
         <motion.div
           className="max-w-7xl mx-auto px-6 text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -310,7 +311,7 @@ export default function Home() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="py-28 bg-[#fdfaf6]">
+      <section className="home-faq py-28 bg-[#fdfaf6]">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-black mb-12 text-gray-900">
             Frequently Asked <span className="text-orange-500">Questions</span>

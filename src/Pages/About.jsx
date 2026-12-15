@@ -11,6 +11,7 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import SEO from "../Components/SEO";
 
 /* ================= Animated Counter ================= */
@@ -40,7 +41,7 @@ export default function About() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative overflow-hidden font-sans">
+    <div className="about-page relative overflow-hidden font-sans">
       <SEO 
         title="About TeenSpray"
         description="Learn more about TeenSpray's mission to empower teenagers through faith and growth."
@@ -51,8 +52,8 @@ export default function About() {
       <div className="fixed top-80 -right-40 w-[40rem] h-[40rem] bg-red-400/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       {/* ================= WHO WE ARE ================= */}
-      <section className="relative pt-48 pb-24 bg-gradient-to-b from-transparent to-[#fafafa]">
-        <div className="max-w-5xl mx-auto px-6 text-center">
+      <section className="about-hero relative pt-48 pb-24 bg-gradient-to-b from-transparent to-[#fafafa]">
+        <div className="about-hero-inner max-w-5xl mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -88,6 +89,16 @@ export default function About() {
             purpose, and boldly shine as the light of Christ in their
             generation.
           </motion.p>
+          <motion.div
+            className="about-hero-actions mt-9 flex flex-wrap justify-center gap-3"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+          >
+            <Link to="/programs" className="about-action-primary">Explore our programs <span aria-hidden="true">↗</span></Link>
+            <Link to="/contact" className="about-action-secondary">Get in touch</Link>
+          </motion.div>
         </div>
       </section>
 

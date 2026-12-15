@@ -33,7 +33,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="overflow-hidden font-sans relative bg-[#fafafa]">
+    <div className="contact-page overflow-hidden font-sans relative bg-[#fafafa]">
       <SEO 
         title="Contact TeenSpray"
         description="Get in touch with TeenSpray for inquiries, support, or partnership opportunities."

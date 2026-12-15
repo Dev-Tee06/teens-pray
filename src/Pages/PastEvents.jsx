@@ -143,7 +143,7 @@ export default function PastEvents() {
   });
 
   return (
-    <div className="font-sans bg-[#fafafa]">
+    <div className="events-page font-sans bg-[#fafafa]">
       <SEO 
         title="TeenSpray Past Events & Memories"
         description="Explore the gallery and memories of past TeenSpray events, conferences, and outreaches."

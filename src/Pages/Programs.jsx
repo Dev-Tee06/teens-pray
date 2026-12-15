@@ -42,7 +42,7 @@ function AnimatedCounter({ value }) {
 
 export default function Programs() {
   return (
-    <div className="relative overflow-hidden font-sans bg-[#fafafa]">
+    <div className="programs-page relative overflow-hidden font-sans bg-[#fafafa]">
       <SEO
         title="TeenSpray Programs"
         description="Discover TeenSpray programs including the annual conference, children's meetings, and 6-hour prayer charges."
@@ -199,9 +199,9 @@ export default function Programs() {
         <div className="absolute bottom-0 left-1/4 w-[25rem] h-[25rem] bg-red-600/20 rounded-full blur-[100px] pointer-events-none"></div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <motion.h2 className="text-4xl md:text-5xl font-black mb-16 tracking-tight text-white drop-shadow-md">
+          <motion.h2 className="program-impact-title text-4xl md:text-5xl font-black mb-16 tracking-tight text-white drop-shadow-md">
             Our Global{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">
+            <span className="text-white">
               Impact
             </span>
           </motion.h2>
