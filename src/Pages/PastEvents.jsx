@@ -193,7 +193,7 @@ export default function PastEvents() {
       </section>
 
       {/* FILTERS */}
-      <section className="py-12 bg-white border-b border-gray-100 shadow-sm sticky top-20 z-40">
+      <section className="py-12 bg-white border-b border-gray-100 shadow-sm">
         <div className="flex flex-wrap justify-center gap-3 md:gap-4 px-6 max-w-7xl mx-auto">
           <FilterButton
             label="All Experiences"

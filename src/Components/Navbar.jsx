@@ -1,11 +1,17 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import teenlogo from "../assets/teenlogo.webp";
+import fireHeroLogo from "../assets/teenlogo-fire.png";
 
 export default function Navbar() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const useFireHeroLogo =
+    pathname === "/" ||
+    pathname === "/about" ||
+    pathname === "/past-events";
 
   // Prevent scrolling when mobile menu is open
   useEffect(() => {
@@ -65,7 +71,7 @@ export default function Navbar() {
           onClick={() => setOpen(false)}
         >
           <img loading="lazy"
-            src={teenlogo}
+            src={useFireHeroLogo ? fireHeroLogo : teenlogo}
             alt="Teens Pray Logo"
             className="h-16 md:h-20 w-auto object-contain drop-shadow-sm transition-transform hover:scale-105"
           />
@@ -160,12 +166,6 @@ export default function Navbar() {
           className="mobile-menu fixed inset-0 z-40"
         >
           <div className="mobile-menu-inner">
-            <div className="mobile-menu-top">
-              <span className="mobile-menu-brand">TEENS <b>PRAY</b></span>
-              <button type="button" className="mobile-menu-close" onClick={() => setOpen(false)} aria-label="Close menu">
-                <span aria-hidden="true">×</span>
-              </button>
-            </div>
             <div className="mobile-menu-links">
               {navLinks.map((link, index) => (
                 <motion.div
